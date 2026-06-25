@@ -8,9 +8,10 @@ import {
     useMapEvents,
     Tooltip 
 } from "react-leaflet";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import L from "leaflet";
 import 'leaflet/dist/leaflet.css';
+import { useOrderAll } from "../context/Address-Order-PeymentContext";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 
@@ -33,7 +34,7 @@ export interface Location{
 
 type LeafletMapProps = {
     onSelect: (
-        position: [number, number],
+        position: [number, number] | null,
         address: Location
     ) => void;
 };
@@ -46,17 +47,43 @@ const shopPosition: [number, number] = [
 function LocationMarkers({
     onSelect,
 }: LeafletMapProps) {
-
-    const [position, setPosition] =
-        useState<[number, number] | null>(null);
+    const { addresss } = useOrderAll()
+    const [position, setPosition] = useState<[number, number] | null>(null);
 
     const [address, setAddress] =useState<Location>();
 
     type Postitions = (pos: [number, number]) => number;
 
+
+    useEffect(() => {
+        if (addresss?.lat && addresss?.lng) {
+            const pos: [number, number] = [
+                Number(addresss.lat),
+                Number(addresss.lng),
+            ];
+
+            setPosition(pos);
+
+            const distance = DistanceFn(pos);
+
+            const parts = addresss.address.split(",");
+
+            const data: Location = {
+                village: parts[1] ?? "",
+                municipality: parts[2] ?? "",
+                province: parts[3] ?? "",
+                county: parts[2] ?? "",
+                distance,
+            };
+
+            setAddress(data);
+
+            onSelect(pos, data);
+        }
+    }, [addresss]);
+
     useMapEvents({
         async click(e) {
-
             const lat = e.latlng.lat;
             const lng = e.latlng.lng;
 
@@ -71,13 +98,14 @@ function LocationMarkers({
 
                 const data = await res.json();
 
-                const addr: Location = data.address || "";
+                const addr: Location = data.address || {};
 
-                const distance: number = DistanceFn(pos)
+                const distance = DistanceFn(pos);
 
-                addr.distance = distance
+                addr.distance = distance;
 
-                setAddress(addr)
+                setAddress(addr);
+
                 onSelect(pos, addr);
 
             } catch (err) {
@@ -95,11 +123,26 @@ function LocationMarkers({
 
     return position ? (
         <Marker position={position}>
-            <Popup>
+           <Popup>
                 <div>
                     <strong>ที่อยู่</strong>
                     <br />
-                    {address?.municipality || "กำลังค้นหา..."}
+                    {address ? (
+                        <>
+                            {address.village},
+                            {address.municipality},
+                            {address.province}
+                        </>
+                    ) : (
+                        "กำลังค้นหา..."
+                    )}
+                    <br />
+                    <img
+                        src="https://i.pinimg.com/736x/3a/73/b1/3a73b121715d1cddf2ea5d31ae30443c.jpg"
+                        alt="ร้านค้า"
+                        width={50}
+                        height={50}
+                    />
                 </div>
             </Popup>
         </Marker>
@@ -129,7 +172,7 @@ export default function LeafletMap({
                 center={[17.526440328426848, 104.48920726776124]}
                 zoom={17}
                  style={{
-                    height: "500px",
+                    height: "350px",
                     width: "100%",
                     borderRadius: "15px",
                 }}

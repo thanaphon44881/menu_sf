@@ -17,6 +17,7 @@ export const AuthProvider = ({ children }: any) => {
     const [user, setUser] = useState<User| null>(null)
     const [loading, setLoading] = useState(true)
 
+
     const router = useRouter();
 
     useEffect(() => {
@@ -67,7 +68,8 @@ export const AuthProvider = ({ children }: any) => {
             }
             localStorage.removeItem("token"); 
             setUser(null);
-             router.refresh(); 
+            //  router.refresh(); 
+            window.location.reload();
         // router.push("/login");
     } catch (err) {
         console.error(err);

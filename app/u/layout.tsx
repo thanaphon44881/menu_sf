@@ -74,12 +74,12 @@ export default function UserLayout({
     },
   ];
 
-  const LogOut = () => {
-    localStorage.removeItem("token");
-    window.location.reload();
+  // const LogOut = () => {
+  //   localStorage.removeItem("token");
+  //   window.location.reload();
 
-    router.push('/login')
-  }
+  //   router.push('/login')
+  // }
 
   useEffect(() => {
     const Count = async () => {

@@ -105,7 +105,7 @@ export default function Carts() {
                 <br />
                 <br />
                 <hr />
-                <div className="card-total">
+                <div className="card-total02">
                    <div className="box-total">
                         <div className="total01">
                             <p>ราคารวม:</p>

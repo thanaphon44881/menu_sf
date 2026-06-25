@@ -1,15 +1,19 @@
 .address{
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1200px) minmax(0, 500px);
     justify-content: center;
-    /* gap: 10px; */
+
+    max-width: 1900px;
+    width: 88%;
+    margin: 0 auto;
+    gap: 50px;
 }
 
 .card-address{
     display: flex;
     flex-direction: column;
-    max-width: 1300px;
-    width: 90%;
+    width: 100%;
+
 }
 
 .box-up{
@@ -19,7 +23,7 @@
 
     padding: 25px;
 
-    background-color: rgb(249, 245, 240);
+   background-color:rgb(250, 249, 242);
 
     border-radius: 15px;
 
@@ -28,10 +32,10 @@
 }
 
 .box-text{
+    font-size: 20px;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    font-size: 20px;
 }
 
 
@@ -72,6 +76,10 @@
   transition: 0.2s;
 }
 
+.phon.iso{
+    border: rgb(235, 75, 22) 1px solid;
+}
+
 .box-ipu01 input:read-only {
     background-color: #f5f5f5;
 
@@ -79,7 +87,7 @@
 }
 
 .card-map{
-    background-color: rgb(249, 245, 240);
+   background-color:rgb(250, 249, 242);
     width: 100%;
     max-width: 1200px;
     border-radius: 15px;
@@ -139,7 +147,22 @@
     transition: 0.2s;
 }
 
-.card-cart{
+.btn-save {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: orange;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-save.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.card-cart1{
     display: flex;
     flex-direction: column;
     background-color:rgb(250, 249, 242);
@@ -147,20 +170,19 @@
         0 5px 15px rgba(0, 0, 0, 0.08);
     padding: 50px;
     border-radius: 15px;
-    max-width: 500px;
     width: 100%;
-
+    min-height: 900px;
     height: 900px;
 }
 
-.card-cart h1{
+.card-cart1 h1{
     font-size: 20px;
 }
-.box-cartItem {
+.box-cartItem1 {
     display: flex;
     align-items: center;
     background-color:rgb(250, 249, 242);
-    max-width: 650px; 
+
     width: 100%;
     padding: 8px; 
     border-radius: 15px; 
@@ -171,7 +193,7 @@
         0 10px 30px rgba(0,0,0,.08);
 }
 
-.box-img img {
+.box-img1 img {
     width: 70px;
     height: 70px;
     object-fit: cover;
@@ -179,7 +201,13 @@
     display: block;
 }
 
-.box-text03 {
+.box-price{
+    color: rgb(176, 85, 20);
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.box-text031 {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -193,23 +221,27 @@
     margin: 0;
 }
 
-.card-total{
+.card-total1{
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 20px;
+
+    
 }
 
-.box-total{
+.box-total1{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    text-align: center;
     gap: 10px;
-    max-width: 500px;
+    /* max-width: 800px; */
     width: 100%;
 
 }
 
-.bt-total{
+.bt-total1{
     padding: 12px 24px;
     border: none;
     border-radius: 12px;
@@ -225,13 +257,28 @@
         0 10px 30px rgba(0,0,0,.08);
 }
 
-.bt-total:hover{
+.bt-total1:hover{
     background-color: rgb(255, 149, 36);
     transform: translateY(-3px);
     box-shadow:
         0 15px 35px rgba(0,0,0,.15);
 }
 
-.bt-total:active{
+.bt-total1:active{
     transform: translateY(0);
+}
+
+
+@media (max-width: 1720px){
+    .address{
+        grid-template-columns: minmax(0, 1200px);
+    }
+}
+
+@media (max-width: 480px) {
+    .box-img1 img {
+        width: 100px;
+        height: 70px;
+        object-fit: cover;
+    }
 }

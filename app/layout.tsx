@@ -3,10 +3,17 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/app/context/AuthContext";
 import { AuthPCart } from "./context/CartContext";
+import { AuthOrderAll } from "./context/Address-Order-PeymentContext";
+import { Noto_Sans_Thai } from "next/font/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const notoThai = Noto_Sans_Thai({
+  subsets: ["thai"],
+  variable: "--font-thai",
 });
 
 const geistMono = Geist_Mono({
@@ -27,12 +34,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoThai.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
          <AuthProvider>
           <AuthPCart>
+            <AuthOrderAll>
             {children}
+            </AuthOrderAll>
           </AuthPCart>
         </AuthProvider>
       </body>

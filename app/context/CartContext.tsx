@@ -40,6 +40,7 @@ type CartContextType = {
     cart: CartModel | null
     loadings: boolean
     UpdateQuantity: (quantity: number, id: number) => Promise<void>
+    CartsAPI: () => Promise<void>
 }
 
 const AuthContextCart = createContext<CartContextType | null>(null)
@@ -166,7 +167,7 @@ export const AuthPCart = ({ children }: { children: React.ReactNode }) => {
     }
 
     return (
-        <AuthContextCart.Provider value={{ count, CartSave, refreshCart, cart, loadings, UpdateQuantity }}>
+        <AuthContextCart.Provider value={{ count, CartSave, refreshCart, cart, loadings, UpdateQuantity, CartsAPI }}>
             {children}
         </AuthContextCart.Provider>
     )
