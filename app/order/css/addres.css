@@ -269,7 +269,7 @@
 }
 
 
-@media (max-width: 1720px){
+@media (max-width: 1520px){
     .address{
         grid-template-columns: minmax(0, 1200px);
     }

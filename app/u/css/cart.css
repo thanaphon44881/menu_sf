@@ -22,7 +22,7 @@
     background-color: #ffffff;
     max-width: 650px; 
     width: 100%;
-    padding: 20px; 
+    padding: 10px; 
     border-radius: 15px; 
     gap: 20px;
     box-sizing: border-box;
@@ -32,8 +32,8 @@
 }
 
 .box-img img {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     object-fit: cover;
     border-radius: 15px;
     display: block;
@@ -73,8 +73,8 @@
 }
 
 .box-quantity button {
-    width: 30px;
-    height: 30px;
+    width: 20px;
+    height: 10px;
     border: none;
     /* background-color: #8b5a2b;  */
     color: rgb(0, 0, 0);

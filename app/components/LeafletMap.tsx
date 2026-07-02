@@ -132,6 +132,7 @@ function LocationMarkers({
                             {address.village},
                             {address.municipality},
                             {address.province}
+                            {addresss? addresss.home: ''}
                         </>
                     ) : (
                         "กำลังค้นหา..."
@@ -154,11 +155,10 @@ function LocationshopPosition(){
         <Marker position={shopPosition}>
            <Tooltip permanent direction="left">
             🍜 ร้านอาหาร
-        </Tooltip>
-        <Popup>
-            🍜 ร้านอาหาร
-        </Popup>
-        
+            </Tooltip>
+            <Popup>
+                🍜 ร้านอาหาร
+            </Popup>
         </Marker>
     )
 }
@@ -169,13 +169,14 @@ export default function LeafletMap({
     return (
         <div>
             <MapContainer
-                center={[17.526440328426848, 104.48920726776124]}
+                center={[17.525845236703216, 104.48962569236755]}
                 zoom={17}
                  style={{
                     height: "350px",
                     width: "100%",
                     borderRadius: "15px",
                 }}
+                className="map"
             >
                 <TileLayer
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

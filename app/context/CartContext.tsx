@@ -25,7 +25,7 @@ interface Items{
     menuItem: menuItem
 }
 
-interface menuItem{
+export interface menuItem{
     id: number;
     name: string;
     description: string;

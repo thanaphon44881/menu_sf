@@ -9,7 +9,7 @@ export async function middleware(request: NextRequest) {
 
     const { pathname } = request.nextUrl
 
-    const protectedRoutes = ["/u/cart", "/order/checkout/addres", "/order/checkout/payment"]
+    const protectedRoutes = ["/u/cart", "/order/checkout/addres", "/order"]
 
     const isProtected = protectedRoutes.some((route) =>
         pathname.startsWith(route)

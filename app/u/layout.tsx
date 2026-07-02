@@ -32,7 +32,7 @@ export default function UserLayout({
   const router = useRouter();
 
   useEffect(() => {
-    console.log("condd::", count)
+
     const handleClickOutside = (event: MouseEvent) => {
         if (
             menuRef.current &&
@@ -100,7 +100,7 @@ export default function UserLayout({
             ☰
         </button>
       <div>
-        <PiBowlFoodDuotone />
+        <PiBowlFoodDuotone size={22}/>
        <Link href={'/u'}>
           <p>ก๋วยเตี๋ยวยายต๋วยย</p>
       </Link>
@@ -126,7 +126,7 @@ export default function UserLayout({
 
      <Link href={'/u/cart'}>
          <div className="cart-icon">
-            <FiShoppingCart size={25} />
+            <FiShoppingCart size={21} />
 
             {count > 0 && (
                 <div className="badge">
@@ -160,7 +160,7 @@ export default function UserLayout({
                                 <CiUser size={30} />
                                 <p>บัญชีของฉัน</p>
                               </div>
-                              <div className="box-me">
+                              <div className="box-me" onClick={() => router.push("/u/orders")}>
                                 <MdOutlineMenuBook  size={30} />
                                 <p>คำสั่งซื้อ</p>
                               </div>

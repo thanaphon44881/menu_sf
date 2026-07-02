@@ -32,7 +32,7 @@ body{
 }
 
 .cart-text h1{
-    font-size: 3rem;
+    font-size: 2.1rem;
     margin-bottom: 10px;
 }
 
@@ -75,7 +75,7 @@ body{
 
 .box-menus{
     background: white;
-    width: 280px;
+    width: 220px;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 8px 20px rgba(0,0,0,.08);
@@ -89,7 +89,7 @@ body{
 
 .box-menus img{
     width: 100%;
-    height: 220px;
+    height: 160px;
     object-fit: cover;
 }
 
